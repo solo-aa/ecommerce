@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Admin Dashboard - MyShop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <script>
+    if (!localStorage.getItem("admin")) {
+      window.location.href = "login.html";
+    }
+  </script>
+  <header class="site-header">
+    <div class="brand">MyShop - Admin</div>
+    <div class="header-controls">
+      <button onclick="toggleTheme()">🌙</button>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </header>
+  <main class="admin-main">
+    <section class="admin-panel">
+      <h3>Add Product</h3>
+      <input id="p-name" placeholder="Product Name" />
+      <input id="p-price" type="number" placeholder="Price" />
+      <input id="p-img" placeholder="Image URL (optional)" />
+      <button onclick="addProduct()">Add Product</button>
+      <h3>Products</h3>
+      <ul id="product-list"></ul>
+    </section>
+    <section class="admin-panel">
+      <h3>Orders</h3>
+      <ul id="admin-orders"></ul>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+  <script src="theme.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>MyShop - Shop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <script>
+    if (!localStorage.getItem("loggedInUser") && !localStorage.getItem("admin")) {
+      window.location.href = "login.html";
+    }
+  </script>
+  <header class="site-header">
+    <div class="brand">MyShop</div>
+    <div class="header-controls">
+      <button onclick="toggleTheme()">🌙</button>
+      <a href="orders.html" class="link">My Orders</a>
+      <a href="checkout.html" class="link">Checkout</a>
+      <span>🛒 <span id="cart-count">0</span></span>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </header>
+  <main>
+    <section id="products" class="products"></section>
+  </main>
+  <script src="auth.js"></script>
+  <script src="theme.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>MyShop - Checkout</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <script>
+    if (!localStorage.getItem("loggedInUser") && !localStorage.getItem("admin")) {
+      window.location.href = "login.html";
+    }
+  </script>
+  <header class="site-header">
+    <div class="brand">MyShop</div>
+    <div class="header-controls">
+      <button onclick="toggleTheme()">🌙</button>
+      <a href="index.html" class="link">Back to Shop</a>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </header>
+  <main class="checkout-main">
+    <section class="cart-section">
+      <h2>Shopping Cart</h2>
+      <ul id="cart-items"></ul>
+      <h3>Total: $<span id="total-price">0</span></h3>
+      <div class="payment">
+        <label for="payment">Payment Method</label>
+        <select id="payment">
+          <option>Telebirr</option>
+          <option>PayPal</option>
+          <option>Cash on Delivery</option>
+        </select>
+      </div>
+      <button class="checkout-btn" onclick="placeOrder()">Pay Now</button>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+  <script src="theme.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
